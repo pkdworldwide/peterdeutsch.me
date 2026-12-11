@@ -100,40 +100,26 @@
 
 </div>
 
-<!-- <script>
-function sendMessage() {
-
-    const input = document.getElementById('messageInput');
-    const chatWindow = document.getElementById('chatWindow');
-
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    chatWindow.innerHTML += `
-        <div class="message user">
-            <div class="bubble">${text}</div>
-        </div>
-    `;
-
-    input.value = '';
-
-    chatWindow.innerHTML += `
-        <div class="message assistant">
-            <div class="bubble">RIBBBITT</div>
-        </div>
-    `;
-
-    chatWindow.scrollTop = chatWindow.scrollHeight;
-}
-</script> -->
 <script>
 async function sendMessage() {
-
-    const response = await fetch('/frog');
-    const data = await response.json();
-
     const chatWindow = document.getElementById('chatWindow');
+    
+    const input = document.getElementById('messageInput');
+    const message = input.value.trim();
+    
+    if (!message) return;
+
+    const response = await fetch('/chat', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+        message: message
+    })
+    });
+    
+    const data = await response.json();
 
     chatWindow.innerHTML += `
         <div class="message assistant">
@@ -144,7 +130,7 @@ async function sendMessage() {
     `;
 
     chatWindow.scrollTop = chatWindow.scrollHeight;
-}
+    }
 </script>
 </body>
 </html>
