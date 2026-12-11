@@ -1,10 +1,12 @@
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+import requests
 
 app = FastAPI()
 
 @app.get("/")
 def home():
-    return {"message": "Hello Peter"}
+    return FileResponse("FrogChat.html")
 
 @app.get("/frog")
 def frog():
